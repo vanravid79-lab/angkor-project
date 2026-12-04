@@ -5,8 +5,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Khmer Daily News - Angkor Unwrap the Gift Underlay</title>
+    <link rel="preload" as="image" href="./images/img_11-display.png" fetchpriority="high">
     <link rel="preload" as="image" href="./images/Angkor%20Stout.png">
-    <link rel="preload" as="image" href="./images/ANGKOR_330ml_CAN_GOLD_FRONT.png">
+    <link rel="preload" as="image" href="./images/ANGKOR_330ml_CAN_GOLD_FRONT-display.png">
     <style>
         /* ================= AD FONTS (bundled, no Google dependency) ================= */
         @font-face {
@@ -263,7 +264,7 @@
             color: var(--gold);
             text-shadow: 0 4px 14px rgba(0, 0, 0, .45);
             opacity: 0;
-            animation: fadeUp .9s cubic-bezier(.22, 1, .36, 1) .2s forwards;
+            animation: fadeUp .55s cubic-bezier(.22, 1, .36, 1) .05s forwards;
         }
 
         .ad-area {
@@ -343,6 +344,7 @@
             font-size: min(4.6vw, 20px);
             text-shadow: 0 2px 8px rgba(0, 0, 0, .5);
             animation: hintBlink 1.6s ease-in-out infinite;
+            pointer-events: none;
         }
 
         .ad-end {
@@ -595,7 +597,7 @@
 
         .gift-enter {
             opacity: 0;
-            animation: popIn .8s cubic-bezier(.34, 1.56, .64, 1) .35s forwards;
+            animation: popIn .5s cubic-bezier(.34, 1.56, .64, 1) .05s forwards;
         }
 
         /* stage = space above the box (for the products) + the box */
@@ -883,15 +885,15 @@
                                         <!-- BACK ROW (drawn first = behind). data-delay = ms after the lid pops, data-rot = tilt in degrees -->
                                         <div class="p-rise" style="--x: 50%; --h: .62; --b: .5" data-delay="300"
                                             data-rot="0">
-                                            <img src="./images/img2.png" alt="" decoding="async">
+                                            <img src="./images/img2-display.png" alt="" decoding="async">
                                         </div>
                                         <div class="p-rise" style="--x: 29%; --h: .6; --b: .1" data-delay="380"
                                             data-rot="-14">
-                                            <img src="./images/img1.png" alt="" decoding="async">
+                                            <img src="./images/img1-display.png" alt="" decoding="async">
                                         </div>
                                         <div class="p-rise" style="--x: 71%; --h: .6; --b: .1" data-delay="460"
                                             data-rot="14">
-                                            <img src="./images/img3.png" alt="" decoding="async">
+                                            <img src="./images/img3-display.png" alt="" decoding="async">
                                         </div>
 
                                         <!-- FRONT ROW -->
@@ -902,7 +904,7 @@
                                         </div>
                                         <div class="p-rise" style="--x: 59%; --h: .72; --b: 0" data-delay="220"
                                             data-rot="0">
-                                            <img src="./images/ANGKOR_330ml_CAN_GOLD_FRONT.png" alt="Angkor can"
+                                            <img src="./images/ANGKOR_330ml_CAN_GOLD_FRONT-display.png" alt="Angkor can"
                                                 decoding="async">
                                         </div>
                                     </div>
@@ -935,7 +937,8 @@
 
 
                         <div class="bgUnderlay">
-                            <img src="./images/img_11(new).png" alt="" aria-hidden="true">
+                            <img src="./images/img_11-display.png" alt="" aria-hidden="true" width="2048" height="4096"
+                                decoding="async" fetchpriority="high">
                         </div>
 
                         <div class="ad-bottom">
@@ -994,7 +997,7 @@
                 revealDelayMs: 400,      // when the message + button appear after the first tap (0 = instantly)
                 wiggleMs: 450,           // how long the box wiggles before the lid pops
                 confettiCount: 120,      // confetti pieces when the gift opens
-                bgSnowCount: 60          // snow on the banner background
+                bgSnowCount: 36          // snow on the banner background
             };
             // ====================================================================
 
@@ -1052,9 +1055,10 @@
             const STAR = starSprite();
 
             // =============== VISIBILITY: only animate while the ad is on screen ===============
-            let visible = true;
+            let visible = !('IntersectionObserver' in window && slot);
             const onVisible = [];
             if ('IntersectionObserver' in window && slot) {
+                banner.classList.add('is-paused');
                 new IntersectionObserver((entries) => {
                     visible = entries[0].isIntersecting;
                     banner.classList.toggle('is-paused', !visible);
@@ -1275,7 +1279,7 @@
             }
 
             // =============== TAP HINT ===============
-            let hintTimer = setTimeout(() => { placeHint(); tapHint.classList.add('show'); }, 1400);
+            let hintTimer = setTimeout(() => { placeHint(); tapHint.classList.add('show'); }, 900);
             let hintGone = false;
             function hideHint() {
                 hintGone = true;
@@ -1444,7 +1448,7 @@
             if ('ResizeObserver' in window) new ResizeObserver(sizeAll).observe(banner);
             else window.addEventListener('resize', sizeAll);
             sizeAll();
-            startBg();
+            if (visible) onVisible.forEach((fn) => fn());
         })();
     </script>
 
